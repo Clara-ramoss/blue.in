@@ -1,0 +1,419 @@
+/* ====== tokens ====== */
+:root{
+  --brand:#196cb0;
+  --brand-dark:#0f3f6a;
+  --brand-2:#1a8dff;
+  --ink:#0f1420;
+  --muted:#6a7787;
+  --bg:#ffffff;
+  --bg-alt:#f2f7ff;
+  --glass:rgba(255,255,255,.08);
+  --radius:18px;
+  --shadow:0 10px 30px rgba(15, 47, 106, .18);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--bg);
+  font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height:1.55;
+}
+h1,h2,h3{font-family:"Poppins", Arial, sans-serif; letter-spacing:.2px}
+
+/* ====== layout ====== */
+.container{width:min(1180px, 92%); margin-inline:auto}
+.section{padding:90px 0}
+.center{text-align:center}
+.narrow{max-width:880px; margin-inline:auto}
+
+/* ====== nav ====== */
+.nav {
+  position: fixed; /* sempre visível */
+  top: 0;
+  left: 0;
+  width: 100%; /* ocupa toda largura */
+  z-index: 1000; /* acima de todo o conteúdo */
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid #e5eefc;
+}
+.nav__inner{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none}
+.logo img {
+  max-height: 40px; 
+  height: auto;
+  width: auto;
+  display: block;
+}
+
+.brand__name{font-weight:800; color:var(--brand-dark); letter-spacing:.4px}
+.menu{display:flex; gap:22px; align-items:center}
+.menu a{color:var(--ink); text-decoration:none; font-weight:600; opacity:.9}
+.menu a:hover{color:var(--brand)}
+.btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none; cursor:pointer}
+.btn--ghost{border:1.4px solid var(--brand); color:var(--brand)}
+.hamburger{display:none; background:none; border:0; width:36px; height:36px; position:relative}
+.hamburger span{position:absolute; left:8px; right:8px; height:2px; background:#0b2545; border-radius:2px; transition:.25s}
+.hamburger span:nth-child(1){top:10px}
+.hamburger span:nth-child(2){top:17px}
+.hamburger span:nth-child(3){top:24px}
+
+/* ====== hero ====== */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(1200px 600px at 75% -10%, #e8f2ff 0%, #fff 60%) ,
+    linear-gradient(180deg, #fff 0%, #f7fbff 100%);
+  overflow:hidden;
+}
+.title-xl{font-size:clamp(32px,5vw,62px); margin:0 0 12px; font-weight:800; color:var(--brand-dark)}
+.title-lg{font-size:clamp(24px,3.4vw,40px); margin:0 0 10px; font-weight:800; color:var(--brand-dark)}
+.title-accent{
+  background:linear-gradient(135deg, var(--brand), var(--brand-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lead{font-size:clamp(16px,2.1vw,18px); color:#1a2a44; opacity:.9; max-width:560px}
+.hero__grid{display:grid; grid-template-columns: 1.05fr .95fr; gap:36px; align-items:center; min-height:75vh}
+.hero__actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:20px}
+.btn--primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#fff; box-shadow:0 10px 22px rgba(25,108,176,.35)}
+.btn--primary:hover{filter:brightness(1.05)}
+.btn--white{background:#fff; border:1px solid #e8eef7; color:var(--brand-dark)}
+.btn--white:hover{box-shadow:0 8px 18px rgba(0,0,0,.06)}
+
+.blob{position:absolute; filter:blur(30px); opacity:.45; pointer-events:none}
+.blob--1{width:500px; height:500px; border-radius:50%;
+  background:conic-gradient(from 110deg, #7ec8ff, #196cb0, #1a8dff, #7ec8ff);
+  top:-120px; right:-140px; }
+.blob--2{width:360px; height:360px; border-radius:50%;
+  background:conic-gradient(from 10deg, #9fd7ff, #1a8dff, #196cb0, #9fd7ff);
+  bottom:-120px; left:-90px;}
+
+.hero__mock{position:relative}
+.device{
+  position:relative; border-radius:22px; background:#0b2545; box-shadow:var(--shadow);
+  border:10px solid #0b2545; overflow:hidden;
+}
+.device--phone{
+  width:250px; 
+  height:450px; 
+  border-radius:30px; 
+  margin-left:auto; 
+  transform:translateY(10px) rotate(-2deg)
+}
+.device--laptop{
+   position: absolute;
+  left: -50px;
+  bottom: -80px;
+  width: 470px;
+  height: 270px;
+  border-radius: 14px;
+  border-width: 12px;
+  transform: rotate(-2deg);
+  background: #091b36;
+}
+
+.device--laptop .device__screen{border-radius:8px}
+.device.small{width:520px; height:320px}
+.device.tilt{transform:rotate(8deg)}
+.device__screen{width:100%; height:100%; background:#001b3a; overflow:hidden}
+.device__screen img, .device__screen video{display:block; width:100%; height:100%; object-fit:cover}
+
+/* ====== about ====== */
+.about{background:var(--bg)}
+.about__grid{display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center}
+
+/* ====== impact ====== */
+.impact{background:var(--bg-alt)}
+.text{font-size:17px; color:#24324a}
+.stats{display:grid; grid-template-columns: repeat(3,1fr); gap:18px; margin-top:34px}
+.card{
+  background:rgba(255,255,255,.75);
+  border:1px solid #e6eefb;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:saturate(160%) blur(6px);
+  padding:20px;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-4px); box-shadow:0 14px 34px rgba(25,108,176,.24)}
+.stat{display:flex; flex-direction:column; align-items:center; text-align:center}
+.stat__num{font-family:"Poppins"; font-weight:800; font-size:22px; color:var(--brand-dark)}
+.stat__label{color:#42536b}
+
+/* ====== features ====== */
+.features{background:linear-gradient(180deg, #fff 0%, #f7fbff 100%)}
+.grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; margin-top:26px}
+.card__title{font-weight:800; color:var(--brand-dark); margin:6px 0 10px}
+.list{margin:0; padding-left:18px; color:#2a3a54}
+.list li{margin:8px 0}
+.tags{display:flex; gap:10px; flex-wrap:wrap; padding:0; list-style:none}
+.tags li{padding:8px 12px; border-radius:999px; background:#e9f2ff; color:var(--brand-dark); font-weight:700; border:1px solid #d6e6ff}
+
+/* ====== contact ====== */
+.contact{background:radial-gradient(900px 500px at 80% 20%, #eaf3ff 0%, #ffffff 50%)}
+.contact__grid{display:grid; grid-template-columns: 1fr .9fr; gap:38px; align-items:start}
+.contact__list{list-style:none; padding:0; margin:12px 0 0}
+.contact__list li{margin:8px 0}
+.form label{display:block; font-weight:700; color:#263855; margin:10px 0 6px}
+.form input, .form textarea{
+  width:100%; padding:14px 14px; border-radius:12px; border:1px solid #dfe9f9;
+  font-family:inherit; font-size:16px; outline:none; background:#fff;
+}
+.form input:focus, .form textarea:focus{border-color:#bcd7ff; box-shadow:0 0 0 4px #e8f2ff}
+.form__ok{margin-top:10px; color:#1a7d2c; font-weight:700}
+
+/* ====== footer ====== */
+.footer{border-top:1px solid #e6eefb; padding:24px 0; background:#fff}
+.foot{display:flex; justify-content:space-between; align-items:center}
+.foot__links a{color:#22324a; text-decoration:none; margin-left:16px}
+.foot__links a:hover{color:var(--brand)}
+
+/* ====== reveal on scroll ====== */
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .5s ease, transform .5s ease}
+.reveal.show{opacity:1; transform:none}
+
+/* ====== responsive ====== */
+@media (max-width: 1080px){
+  .device--laptop{left:-20px; bottom:-40px; width:480px}
+}
+@media (max-width: 920px){
+  .hero__grid{grid-template-columns:1fr; text-align:center}
+  .hero__actions{justify-content:center}
+  .hero__mock{margin-top:16px}
+  .device--laptop{position:relative; left:0; bottom:0; margin-top:16px}
+  .about__grid{grid-template-columns:1fr}
+  .contact__grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr; gap:16px}
+}
+@media (max-width: 760px){
+  .menu{display:none}
+  .hamburger{display:block}
+  .nav--open .menu{
+    display:flex; position:absolute; top:64px; right:4%; left:4%;
+    background:#fff; border:1px solid #e5eefc; border-radius:14px; padding:16px; gap:16px; flex-direction:column; box-shadow:var(--shadow)
+  }
+}
+
+/* =============== PATCH: Rolagem suave + compensação do header =============== */
+html { scroll-behavior: smooth; }
+.section { scroll-margin-top: 84px; } /* evita que o título fique escondido sob o header */
+.section {
+  scroll-margin-top: 84px; /* ou altura do header */
+}
+
+
+
+/* o laptop do HERO deixa de ser absoluto no mobile, para não “atrapalhar a visão” */
+@media (max-width: 920px){
+  .device--laptop{
+    position: relative; left: 0; bottom: 0;
+    transform: none; width: 100%; height: auto; aspect-ratio: 16/9;
+  }
+}
+
+/* =============== PATCH: Mais “chamativo”, sem exagero =============== */
+.menu a{ position: relative; }
+.menu a::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-6px; height:2px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .28s ease;
+}
+.menu a:hover::after{ transform: scaleX(1); }
+.menu a.is-active{ color: var(--brand); }
+.menu a.is-active::after{ transform: scaleX(1); }
+
+.btn--primary{ transition: transform .18s ease, box-shadow .18s ease; }
+.btn--primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(25,108,176,.38); }
+
+.card{ transition: transform .20s ease, box-shadow .20s ease; }
+.card:hover{ transform: translateY(-6px); box-shadow: 0 18px 42px rgba(25,108,176,.28); }
+
+/* micro-parallax nas blobs (suave) */
+.blob{ animation: float 10s ease-in-out infinite; }
+@keyframes float{
+  0%,100%{ transform: translateY(0) }
+  50%{ transform: translateY(14px) }
+}
+
+/* ===============================
+PATCH DE RESPONSIVIDADE
+=============================== */
+
+/* Header fixo */
+header.nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* deixa tudo mais à esquerda */
+  gap: 8px; /* espaço entre os itens */
+}
+
+/* Menu hamburger no mobile */
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .nav .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    background: #fff;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5eefc;
+  }
+
+  .nav.nav--open .menu {
+    display: flex;
+  }
+}
+
+/* Hero / imagens responsivas */
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__grid img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Grids gerais */
+.about__grid,
+.contact__grid,
+.impact .stats,
+.grid-3 {
+  display: grid;
+  gap: 20px;
+}
+
+/* Desktop médio */
+@media (max-width: 1080px) {
+  .hero__grid,
+  .about__grid,
+  .contact__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .title-xl {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .title-lg {
+    font-size: clamp(20px, 4.5vw, 28px);
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form input,
+  .form textarea {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .device--laptop {
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin-inline: auto;
+  }
+}
+
+/* ===============================
+PATCH RESPONSIVO - REDUZ IMAGENS E CENTRALIZA STORIES
+=============================== */
+
+/* Tablet: telas entre 768px e 1080px */
+@media (min-width: 768px) and (max-width: 1080px) {
+  /* Reduz altura dos devices */
+  .hero__mock .device,
+  .about__mock .device {
+    max-width: 80%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  /* About section - centraliza stories */
+  .about__mock {
+    grid-template-columns: 1fr; /* uma coluna só */
+    justify-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  /* Reduz pequena inclinação do device tilt */
+  .about__mock .device.tilt {
+    transform: rotate(0deg);
+  }
+
+  /* Ajusta tamanho do device pequeno */
+  .about__mock .device.small {
+    width: 90%;
+    height: auto;
+  }
+}
+
+/* Mobile: telas menores que 768px */
+@media (max-width: 767px) {
+  .hero__mock .device,
+  .about__mock .device {
+    max-width: 90%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .about__mock {
+    grid-template-columns: 1fr; /* uma coluna */
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .about__mock .device.tilt {
+    transform: none;
+  }
+
+  .about__mock .device.small {
+    width: 95%;
+    height: auto;
+  }
+}

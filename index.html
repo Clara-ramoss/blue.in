@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BLUE.IN — Um espaço para vozes</title>
+  <meta name="description" content="Rede social inclusiva: relatos, experiências e identidades com respeito e acolhimento." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="brand">
+      <a href="/" class="logo">
+        <img src="assets/blue.in_logo.jpg" alt="Logo do site">
+      </a>
+        <span class="brand__name">BLUE.IN</span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="#about">Apresentação</a>
+        <a href="#impact">Impacto</a>
+        <a href="#features">Como funciona</a>
+        <a href="#contact" class="btn btn--ghost">Contato</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1) HERO -->
+  <section id="hero" class="section hero">
+    <div class="blob blob--1" aria-hidden="true"></div>
+    <div class="blob blob--2" aria-hidden="true"></div>
+
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="title-xl">
+          Um espaço para <span class="title-accent">vozes</span><br/>
+          que precisam ser ouvidas
+        </h1>
+        <p class="lead">
+          Expressão com acolhimento, respeito e segurança — sem a lógica tóxica da viralização.
+        </p>
+        <div class="hero__actions">
+          <a href="#about" class="btn btn--primary">Saiba mais</a>
+          <a href="#contact" class="btn btn--white">Fale com a gente</a>
+        </div>
+      </div>
+
+      <!-- MOCKUP HERO: vídeo/print dentro do “phone” -->
+      <div class="hero__mock reveal">
+        <div class="device device--phone">
+          <div class="device__screen">
+            <!-- troque src pelos seus assets reais -->
+            <img src="assets/mock-feed.jpg" alt="Feed da BLUE.IN" onerror="this.src='https://dummyimage.com/390x780/196cb0/ffffff&text=BLUE.IN';" />
+          </div>
+        </div>
+        <div class="device device--laptop">
+          <div class="device__screen">
+            <img src="assets/mock-laptop.jpg" alt="Versão desktop" onerror="this.src='https://dummyimage.com/960x600/0f2e5a/ffffff&text=BLUE.IN+desktop';" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) APRESENTAÇÃO -->
+  <section id="about" class="section about">
+    <div class="container about__grid">
+      <div class="about__copy">
+        <h2 class="title-lg">Uma rede social <span class="title-accent">diferente</span> de tudo que você já viu</h2>
+        <p class="text">
+          Aqui, você pode compartilhar relatos, experiências e identidades sem medo de julgamento.
+          Nosso objetivo é criar um espaço digital inclusivo, acolhedor e respeitoso, onde todos têm voz.
+        </p>
+      </div>
+      <!-- mockups lado a lado -->
+
+        <div class="device device--phone tilt">
+          <div class="device__screen">
+            <img src="assets/mock-stories.jpg" alt="Stories" onerror="this.src='https://dummyimage.com/390x780/196cb0/ffffff&text=Stories';" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) IMPACTO -->
+  <section id="impact" class="section impact">
+    <div class="container narrow">
+      <h2 class="title-lg center">Nosso <span class="title-accent">Impacto Social</span></h2>
+      <p class="text center">
+        Nossa missão é transformar a forma como as pessoas se conectam digitalmente. Criamos uma plataforma
+        inclusiva para que qualquer pessoa, independentemente de sua origem, identidade ou vivência, possa
+        compartilhar sua história com liberdade e respeito. Em um mundo polarizado, promovemos o diálogo,
+        a escuta empática e a valorização da diversidade.
+      </p>
+      <div class="stats">
+        <div class="stat card">
+          <span class="stat__num">0%</span>
+          <span class="stat__label">Discursos de ódio tolerados</span>
+        </div>
+        <div class="stat card">
+          <span class="stat__num">+ Educação</span>
+          <span class="stat__label">Trilhas e conteúdos curatoriais</span>
+        </div>
+        <div class="stat card">
+          <span class="stat__num">Comunidade</span>
+          <span class="stat__label">Apoio, acolhimento e segurança</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) COMO FUNCIONA -->
+  <section id="features" class="section features">
+    <div class="container">
+      <h2 class="title-lg center">Como funciona • Por que usar • Nossos valores</h2>
+      <div class="grid-3">
+        <article class="card reveal">
+          <h3 class="card__title">Como funciona</h3>
+          <ul class="list">
+            <li>Crie seu perfil e personalize a jornada.</li>
+            <li>Compartilhe relatos, vídeos e projetos.</li>
+            <li>Conecte-se com comunidades acolhedoras.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3 class="card__title">Por que usar</h3>
+          <ul class="list">
+            <li>Ambiente seguro e moderado.</li>
+            <li>Relevância acima de viralização tóxica.</li>
+            <li>Ferramentas para impacto social real.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3 class="card__title">Valores</h3>
+          <ul class="tags">
+            <li>Inclusão</li><li>Respeito</li><li>Diversidade</li><li>Empatia</li><li>Transparência</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) CONTATO -->
+  <section id="contact" class="section contact">
+    <div class="container contact__grid">
+      <div class="contact__copy">
+        <h2 class="title-lg">Entre em <span class="title-accent">contato</span></h2>
+        <p class="text">
+          Parcerias, imprensa, voluntariado ou dúvidas — fale com a gente. Responderemos o quanto antes.
+        </p>
+        <ul class="contact__list">
+          <li><strong>Email:</strong> <a href="mailto:hello@bluein.social">hello@bluein.social</a></li>
+          <li><strong>Local:</strong> Brasil • remoto</li>
+        </ul>
+      </div>
+      <form class="form card" id="contactForm" novalidate>
+        <label>Nome
+          <input type="text" name="name" placeholder="Seu nome" required />
+        </label>
+        <label>E-mail
+          <input type="email" name="email" placeholder="voce@email.com" required />
+        </label>
+        <label>Mensagem
+          <textarea name="message" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit">Enviar</button>
+        <p class="form__ok" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container foot">
+      <span>© <span id="year"></span> BLUE.IN</span>
+      <nav class="foot__links">
+        <a href="#about">Sobre</a>
+        <a href="#features">Valores</a>
+        <a href="#contact">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
